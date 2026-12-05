@@ -37,6 +37,7 @@ import 'package:flauncher/widgets/category_row.dart';
 import 'package:flauncher/widgets/dock_contour_painter.dart';
 import 'package:flauncher/widgets/launcher_alternative_view.dart';
 import 'package:flauncher/widgets/focus_aware_app_bar.dart';
+import 'package:flauncher/widgets/tv_guide_page.dart';
 import 'package:flauncher/widgets/wallpaper_video_background.dart';
 import 'package:flauncher/widgets/watch_next_row.dart';
 import 'package:flutter/material.dart';
@@ -78,7 +79,25 @@ class _FLauncherState extends State<FLauncher> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _channel.setHomePressedHandler(_onHomePressed);
+    _channel.setHomePressedHandler(_onHomePressed, onOpenTvGuide: _openTvGuide);
+    _channel.takePendingTvGuide().then((pending) {
+      if (pending) _openTvGuide();
+    });
+  }
+
+  bool _tvGuideOpen = false;
+
+  /// A remote button set to the TV guide brings the launcher forward and opens the guide over it.
+  void _openTvGuide() {
+    if (!mounted || _tvGuideOpen) return;
+    final navigator = Navigator.of(context);
+    // Settings or a dialog may be open; the guide replaces them.
+    navigator.popUntil((route) => route.isFirst);
+    _exitWallpaperOnly();
+    _tvGuideOpen = true;
+    navigator
+        .push(MaterialPageRoute(builder: (_) => const TvGuidePage()))
+        .whenComplete(() => _tvGuideOpen = false);
   }
 
   @override
@@ -103,6 +122,10 @@ class _FLauncherState extends State<FLauncher> with WidgetsBindingObserver {
 
   /// Home pressed on the home screen toggles wallpaper-only mode; ignored while a dialog or settings are open.
   void _onHomePressed() {
+    if (mounted && _tvGuideOpen) {
+      Navigator.of(context).popUntil((route) => route.isFirst);
+      return;
+    }
     if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
     final launcherState = context.read<LauncherState>();
     if (!launcherState.launcherVisible) return;

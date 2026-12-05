@@ -79,6 +79,9 @@ public class MainActivity extends FlutterActivity {
     private final String HOME_CHANNEL = "me.efesser.flauncher/home";
     private MethodChannel homeChannel;
     private boolean stopped = false;
+    /** Started by a remote button set to open the TV guide; Flutter asks for this once it's ready. */
+    static final String ACTION_OPEN_TV_GUIDE = "io.github.w4zzz4p.forklauncher.OPEN_TV_GUIDE";
+    private boolean pendingTvGuide = false;
     private static final String PERMISSION_READ_TV_LISTINGS = "android.permission.READ_TV_LISTINGS";
     private static final int REQUEST_CODE_READ_TV_LISTINGS = 1001;
     private static final String COLUMN_ASPECT_RATIO = "aspect_ratio";
@@ -88,6 +91,7 @@ public class MainActivity extends FlutterActivity {
         super.configureFlutterEngine(flutterEngine);
 
         BinaryMessenger messenger = flutterEngine.getDartExecutor().getBinaryMessenger();
+        pendingTvGuide = getIntent() != null && ACTION_OPEN_TV_GUIDE.equals(getIntent().getAction());
 
         new MethodChannel(messenger, METHOD_CHANNEL).setMethodCallHandler((call, result) -> {
             switch (call.method) {
@@ -200,6 +204,22 @@ public class MainActivity extends FlutterActivity {
                         result.success(null);
                     }
                 }
+                case "restartTextInput" -> {
+                    restartTextInput();
+                    result.success(null);
+                }
+                case "getCameraConfig" -> result.success(CameraOverlay.getConfigJson(this));
+                case "setCameraConfig" -> {
+                    CameraOverlay.setConfigJson(this, (String) call.arguments());
+                    result.success(null);
+                }
+                case "getTvChannels" -> result.success(getTvChannels());
+                case "getTvPrograms" -> result.success(getTvPrograms(call.arguments()));
+                case "tuneToChannel" -> result.success(tuneToChannel(((Number) call.arguments()).longValue()));
+                case "takePendingTvGuide" -> {
+                    result.success(pendingTvGuide);
+                    pendingTvGuide = false;
+                }
                 case "cancelButtonCapture" -> {
                     ButtonOverrideService.cancelCapture();
                     result.success(null);
@@ -244,6 +264,14 @@ public class MainActivity extends FlutterActivity {
         // to receive the intent, so neither the resumed state nor the time since onStart can tell these apart.
         boolean wasOnScreen = !stopped && hasWindowFocus();
         super.onNewIntent(intent);
+        if (ACTION_OPEN_TV_GUIDE.equals(intent.getAction())) {
+            if (homeChannel != null) {
+                homeChannel.invokeMethod("openTvGuide", null);
+            } else {
+                pendingTvGuide = true;
+            }
+            return;
+        }
         if (wasOnScreen && homeChannel != null
                 && Intent.ACTION_MAIN.equals(intent.getAction())
                 && intent.hasCategory(Intent.CATEGORY_HOME)) {
@@ -818,6 +846,88 @@ public class MainActivity extends FlutterActivity {
                 REQUEST_CODE_READ_TV_LISTINGS);
     }
 
+    /** The TV's own channels (antenna, cable…), so the TV guide can switch to one. Needs READ_TV_LISTINGS. */
+    private List<Map<String, Object>> getTvChannels() {
+        List<Map<String, Object>> channels = new ArrayList<>();
+        if (!checkWatchNextPermission()) {
+            return channels;
+        }
+        String[] projection = {
+                TvContract.Channels._ID,
+                TvContract.Channels.COLUMN_DISPLAY_NAME,
+                TvContract.Channels.COLUMN_DISPLAY_NUMBER,
+                TvContract.Channels.COLUMN_INPUT_ID,
+                TvContract.Channels.COLUMN_BROWSABLE,
+        };
+        try (Cursor cursor = getContentResolver().query(TvContract.Channels.CONTENT_URI, projection, null, null, null)) {
+            if (cursor == null) {
+                return channels;
+            }
+            while (cursor.moveToNext()) {
+                Map<String, Object> channel = new HashMap<>();
+                channel.put("id", cursor.getLong(0));
+                channel.put("name", cursor.getString(1));
+                channel.put("number", cursor.getString(2));
+                channel.put("inputId", cursor.getString(3));
+                channel.put("browsable", cursor.getInt(4) != 0);
+                channels.add(channel);
+            }
+        } catch (Exception e) {
+            android.util.Log.w("MainActivity", "Could not read TV channels", e);
+        }
+        return channels;
+    }
+
+    /**
+     * What the broadcast says is on now and next for each channel id, as maps with title, start and end
+     * (milliseconds UTC). The TV guide uses these to check the internet feed's times.
+     */
+    private Map<String, List<Map<String, Object>>> getTvPrograms(List<Number> channelIds) {
+        Map<String, List<Map<String, Object>>> result = new HashMap<>();
+        if (!checkWatchNextPermission() || channelIds == null) {
+            return result;
+        }
+        String[] projection = {
+                TvContract.Programs.COLUMN_TITLE,
+                TvContract.Programs.COLUMN_START_TIME_UTC_MILLIS,
+                TvContract.Programs.COLUMN_END_TIME_UTC_MILLIS,
+        };
+        // The broadcast can hold days of schedule; a few hours around now is plenty to compare with.
+        long now = System.currentTimeMillis();
+        for (Number id : channelIds) {
+            List<Map<String, Object>> programs = new ArrayList<>();
+            try (Cursor cursor = getContentResolver().query(
+                    TvContract.buildProgramsUriForChannel(id.longValue(), now - 3 * 3600_000L, now + 6 * 3600_000L),
+                    projection, null, null, null)) {
+                while (cursor != null && cursor.moveToNext()) {
+                    Map<String, Object> program = new HashMap<>();
+                    program.put("title", cursor.getString(0));
+                    program.put("start", cursor.getLong(1));
+                    program.put("end", cursor.getLong(2));
+                    programs.add(program);
+                }
+            } catch (Exception e) {
+                android.util.Log.w("MainActivity", "Could not read programs of channel " + id, e);
+            }
+            result.put(String.valueOf(id), programs);
+        }
+        return result;
+    }
+
+    /** Opens the TV app on a channel from getTvChannels. */
+    private boolean tuneToChannel(long channelId) {
+        Intent intent = new Intent(Intent.ACTION_VIEW)
+                .setDataAndType(TvContract.buildChannelUri(channelId), "vnd.android.cursor.item/channel")
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            startActivity(intent);
+            return true;
+        } catch (Exception e) {
+            android.util.Log.w("MainActivity", "Could not tune to channel " + channelId, e);
+            return false;
+        }
+    }
+
     private List<Map<String, Object>> getWatchNextItems(int limit) {
         List<Map<String, Object>> items = new ArrayList<>();
 
@@ -1186,4 +1296,19 @@ public class MainActivity extends FlutterActivity {
         return stream.toByteArray();
     }
 
+
+    /**
+     * Android 12 sometimes drops the keyboard session when a text field opens: Flutter asks for the
+     * keyboard twice in a row, and the app ignores the session meant for the second request
+     * ("Ignoring onBind: cur seq=N, given seq=N+1"). The keyboard still shows and types, but the
+     * remote's arrows never reach it. Starting input again picks up the session.
+     */
+    private void restartTextInput() {
+        android.view.View view = getWindow().getDecorView().findFocus();
+        android.view.inputmethod.InputMethodManager imm =
+                (android.view.inputmethod.InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        if (view != null && imm != null) {
+            imm.restartInput(view);
+        }
+    }
 }

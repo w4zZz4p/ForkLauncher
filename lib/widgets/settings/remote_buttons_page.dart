@@ -15,6 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import 'package:flauncher/camera_config.dart';
 import 'package:flauncher/flauncher_channel.dart';
 import 'package:flauncher/l10n/app_localizations.dart';
 import 'package:flauncher/providers/apps_service.dart';
@@ -40,6 +41,7 @@ class RemoteButtonsPage extends StatefulWidget {
 class _RemoteButtonsPageState extends State<RemoteButtonsPage> with WidgetsBindingObserver {
   bool? _enabled;
   List<Map<String, dynamic>> _overrides = [];
+  CameraConfig _cameras = const CameraConfig();
 
   @override
   void initState() {
@@ -63,11 +65,13 @@ class _RemoteButtonsPageState extends State<RemoteButtonsPage> with WidgetsBindi
   Future<void> _reload() async {
     final enabled = await widget.channel.isButtonOverrideServiceEnabled();
     final overrides = await widget.channel.getButtonOverrides();
+    final cameras = await widget.channel.getCameraConfig();
     overrides.sort((a, b) => (a['keyCode'] as int).compareTo(b['keyCode'] as int));
     if (mounted) {
       setState(() {
         _enabled = enabled;
         _overrides = overrides;
+        _cameras = cameras;
       });
     }
   }
@@ -82,7 +86,7 @@ class _RemoteButtonsPageState extends State<RemoteButtonsPage> with WidgetsBindi
 
   Future<void> _chooseTarget(int keyCode, {required bool isNew}) async {
     final choice = await Navigator.of(context).push<_Choice>(
-      FastPageRoute(builder: (_) => _ChooseAppPage(keyCode: keyCode, canRemove: !isNew)),
+      FastPageRoute(builder: (_) => _ChooseAppPage(keyCode: keyCode, canRemove: !isNew, cameras: _cameras)),
     );
     if (choice == null) return;
     if (choice.remove) {
@@ -140,7 +144,8 @@ class _RemoteButtonsPageState extends State<RemoteButtonsPage> with WidgetsBindi
                   leading: const Icon(Icons.settings_remote),
                   title: Text(_buttonLabel(localizations, item['keyCode'] as int, item['keyName'] as String?),
                       style: textStyle),
-                  subtitle: Text(_targetLabel(localizations, appsService, item['packageName'] as String? ?? '')),
+                  subtitle: Text(
+                      _targetLabel(localizations, appsService, _cameras, item['packageName'] as String? ?? '')),
                   onPressed: () => _chooseTarget(item['keyCode'] as int, isNew: false),
                 ),
               Padding(
@@ -162,8 +167,16 @@ String _buttonLabel(AppLocalizations localizations, int keyCode, String? keyName
   return words[0].toUpperCase() + words.substring(1);
 }
 
-String _targetLabel(AppLocalizations localizations, AppsService appsService, String packageName) {
+String _targetLabel(
+    AppLocalizations localizations, AppsService appsService, CameraConfig cameras, String packageName) {
   if (packageName.isEmpty) return localizations.remoteButtonDoNothing;
+  if (packageName == FLauncherChannel.tvGuideTarget) return localizations.tvGuide;
+  if (packageName == FLauncherChannel.cameraTarget) return localizations.allCameras;
+  final groupId = FLauncherChannel.cameraGroupOf(packageName);
+  if (groupId != null) {
+    final group = cameras.group(groupId);
+    return group == null ? localizations.cameraGroupDeleted : localizations.cameraGroupTarget(group.name);
+  }
   for (final app in appsService.applications) {
     if (app.packageName == packageName) return app.name;
   }
@@ -241,8 +254,9 @@ class _Choice {
 class _ChooseAppPage extends StatelessWidget {
   final int keyCode;
   final bool canRemove;
+  final CameraConfig cameras;
 
-  const _ChooseAppPage({required this.keyCode, required this.canRemove});
+  const _ChooseAppPage({required this.keyCode, required this.canRemove, required this.cameras});
 
   @override
   Widget build(BuildContext context) {
@@ -269,6 +283,23 @@ class _ChooseAppPage extends StatelessWidget {
                 title: Text(localizations.remoteButtonDoNothing, style: textStyle),
                 onPressed: () => Navigator.of(context).pop(const _Choice('')),
               ),
+              FocusableSettingsTile(
+                leading: const Icon(Icons.live_tv),
+                title: Text(localizations.tvGuide, style: textStyle),
+                onPressed: () => Navigator.of(context).pop(const _Choice(FLauncherChannel.tvGuideTarget)),
+              ),
+              for (final group in cameras.groups)
+                FocusableSettingsTile(
+                  leading: const Icon(Icons.video_library_outlined),
+                  title: Text(localizations.cameraGroupTarget(group.name), style: textStyle),
+                  onPressed: () => Navigator.of(context).pop(_Choice(FLauncherChannel.cameraGroupTarget(group.id))),
+                ),
+              if (cameras.cameras.isNotEmpty)
+                FocusableSettingsTile(
+                  leading: const Icon(Icons.videocam_outlined),
+                  title: Text(localizations.allCameras, style: textStyle),
+                  onPressed: () => Navigator.of(context).pop(const _Choice(FLauncherChannel.cameraTarget)),
+                ),
               for (final app in apps)
                 FocusableSettingsTile(
                   leading: const Icon(Icons.apps),

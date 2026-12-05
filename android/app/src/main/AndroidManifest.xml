@@ -61,7 +61,9 @@
         android:fullBackupContent="true"
         android:icon="@mipmap/ic_launcher"
         android:label="ForkLauncher"
-        android:requestLegacyExternalStorage="true">
+        android:requestLegacyExternalStorage="true"
+        android:usesCleartextTraffic="true">
+        <!-- Cleartext HTTP is for cameras on the home network: Reolink's HTTP-FLV stream (CameraOverlay). -->
         <!--
           Disable Impeller and fall back to the Skia renderer.
           On low-end Android TV GPUs (e.g. Fire TV Stick) the Impeller GLES

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="button_override_service_label">ForkLauncher remote buttons</string>
-    <string name="button_override_service_description">Lets ForkLauncher open the app you chose when you press a remote button. Set the buttons in ForkLauncher\'s settings. Other key presses are passed on unchanged and never stored or sent anywhere.</string>
+    <string name="button_override_service_description">Lets ForkLauncher open the app you chose when you press a remote button. Set the buttons in ForkLauncher\'s settings. It also draws the camera window a button can open. Other key presses are passed on unchanged and never stored or sent anywhere.</string>
+    <string name="camera_connecting">Connecting to the camera…</string>
+    <string name="camera_failed">Couldn\'t show the camera (%1$s)</string>
 </resources>

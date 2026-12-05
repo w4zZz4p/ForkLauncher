@@ -486,6 +486,77 @@ class AppLocalizationsTr extends AppLocalizations {
   String get remoteButtonDoNothing => 'Hiçbir şey yapma';
 
   @override
+  String get tvGuide => 'TV rehberi';
+
+  @override
+  String get tvGuideLoading => 'TV rehberi yükleniyor…';
+
+  @override
+  String get tvGuideUnavailable =>
+      'TV rehberi yüklenemedi. İnternet bağlantısını kontrol edin.';
+
+  @override
+  String get tvGuideNoData => 'Bu kanal için program bilgisi yok';
+
+  @override
+  String get cameras => 'Kameralar';
+
+  @override
+  String get addCamera => 'Kamera ekle';
+
+  @override
+  String get cameraName => 'Kamera adı';
+
+  @override
+  String get cameraUrl => 'Kamera yayın adresi';
+
+  @override
+  String get cameraUrlHelp =>
+      'Kullanıcı adı ve şifre içeren RTSP adresi. Reolink için düşük çözünürlüklü yayını kullanın, örneğin rtsp://kullanici:sifre@192.168.1.172:554/h264Preview_01_sub. Herkese açık web kameralarının HLS adresleri (.m3u8) de çalışır.';
+
+  @override
+  String get editCamera => 'Düzenle';
+
+  @override
+  String get removeCamera => 'Kamerayı kaldır';
+
+  @override
+  String get camerasHelp =>
+      'Kameraları gruplayın, ardından Sistem → Kumanda tuşları bölümünde bir tuşa grup atayın. Her basış grubun sonraki kamerasını herhangi bir uygulamanın üzerinde, ekranın köşesinde gösterir; sonuncudan sonra pencere kapanır, bu yüzden tek kameralı bir grup pencereyi açıp kapatır. Geri tuşu da kapatır. Tuşu basılı tutmak pencereyi ekranın izin verdiği kadar büyütür, tekrar basılı tutmak eski boyutuna döndürür.';
+
+  @override
+  String get allCameras => 'Tüm kameralar';
+
+  @override
+  String get cameraGroups => 'Kamera grupları';
+
+  @override
+  String get addCameraGroup => 'Grup ekle';
+
+  @override
+  String get cameraGroupName => 'Grup adı';
+
+  @override
+  String get renameCameraGroup => 'Grubu yeniden adlandır';
+
+  @override
+  String get removeCameraGroup => 'Grubu kaldır';
+
+  @override
+  String get cameraGroupEmpty => 'Henüz kamera yok';
+
+  @override
+  String get camerasInGroup => 'Bu gruptaki kameralar';
+
+  @override
+  String cameraGroupTarget(String name) {
+    return 'Kameralar: $name';
+  }
+
+  @override
+  String get cameraGroupDeleted => 'Silinmiş kamera grubu';
+
+  @override
   String get removeRemoteButton => 'Kaldır, TV\'nin varsayılanına dön';
 
   @override
@@ -817,4 +888,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get brightnessSlotNight => '10 PM - 6 AM';
+
+  @override
+  String get cameraUnmute => 'Sesi aç';
+
+  @override
+  String get cameraMute => 'Sesi kapat';
 }

@@ -486,6 +486,77 @@ class AppLocalizationsVi extends AppLocalizations {
   String get remoteButtonDoNothing => 'Không làm gì';
 
   @override
+  String get tvGuide => 'Lịch phát sóng';
+
+  @override
+  String get tvGuideLoading => 'Đang tải lịch phát sóng…';
+
+  @override
+  String get tvGuideUnavailable =>
+      'Không tải được lịch phát sóng. Hãy kiểm tra kết nối internet.';
+
+  @override
+  String get tvGuideNoData => 'Không có thông tin chương trình cho kênh này';
+
+  @override
+  String get cameras => 'Camera';
+
+  @override
+  String get addCamera => 'Thêm camera';
+
+  @override
+  String get cameraName => 'Tên camera';
+
+  @override
+  String get cameraUrl => 'Địa chỉ luồng camera';
+
+  @override
+  String get cameraUrlHelp =>
+      'Địa chỉ RTSP kèm tên người dùng và mật khẩu. Với Reolink, hãy dùng luồng độ phân giải thấp, ví dụ rtsp://user:password@192.168.1.172:554/h264Preview_01_sub. Địa chỉ HLS (.m3u8) của webcam công cộng cũng dùng được.';
+
+  @override
+  String get editCamera => 'Sửa';
+
+  @override
+  String get removeCamera => 'Xóa camera';
+
+  @override
+  String get camerasHelp =>
+      'Nhóm các camera, sau đó trong Hệ thống → Nút điều khiển, gán một nhóm cho một nút. Mỗi lần nhấn hiển thị camera tiếp theo của nhóm ở góc màn hình, trên mọi ứng dụng; sau camera cuối cửa sổ sẽ đóng, nên nhóm chỉ có một camera sẽ bật và tắt cửa sổ. Nút Quay lại cũng đóng cửa sổ. Nhấn giữ nút sẽ phóng to cửa sổ hết mức màn hình cho phép, nhấn giữ lần nữa sẽ thu nhỏ lại.';
+
+  @override
+  String get allCameras => 'Tất cả camera';
+
+  @override
+  String get cameraGroups => 'Nhóm camera';
+
+  @override
+  String get addCameraGroup => 'Thêm nhóm';
+
+  @override
+  String get cameraGroupName => 'Tên nhóm';
+
+  @override
+  String get renameCameraGroup => 'Đổi tên nhóm';
+
+  @override
+  String get removeCameraGroup => 'Xóa nhóm';
+
+  @override
+  String get cameraGroupEmpty => 'Chưa có camera';
+
+  @override
+  String get camerasInGroup => 'Camera trong nhóm này';
+
+  @override
+  String cameraGroupTarget(String name) {
+    return 'Camera: $name';
+  }
+
+  @override
+  String get cameraGroupDeleted => 'Nhóm camera đã bị xóa';
+
+  @override
   String get removeRemoteButton => 'Xóa, trở về mặc định của TV';
 
   @override
@@ -821,4 +892,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get brightnessSlotNight => '22:00–6:00';
+
+  @override
+  String get cameraUnmute => 'Bật âm thanh';
+
+  @override
+  String get cameraMute => 'Tắt âm thanh';
 }

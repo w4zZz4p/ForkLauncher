@@ -140,6 +140,7 @@ class SettingsFocusCard extends StatefulWidget {
   final Widget Function(BuildContext context, bool highlighted) builder;
   final VoidCallback? onPressed;
   final ValueChanged<bool>? onFocusChange;
+  final FocusNode? focusNode;
   final bool autofocus;
   final EdgeInsetsGeometry margin;
   final EdgeInsetsGeometry padding;
@@ -150,6 +151,7 @@ class SettingsFocusCard extends StatefulWidget {
     required this.builder,
     this.onPressed,
     this.onFocusChange,
+    this.focusNode,
     this.autofocus = false,
     this.margin = SettingsStyle.cardMargin,
     this.padding = SettingsStyle.cardPadding,
@@ -235,6 +237,7 @@ class _SettingsFocusCardState extends State<SettingsFocusCard>
               }
             },
             child: Focus(
+              focusNode: widget.focusNode,
               autofocus: widget.autofocus,
               onFocusChange: (focused) {
                 if (_focused != focused) {

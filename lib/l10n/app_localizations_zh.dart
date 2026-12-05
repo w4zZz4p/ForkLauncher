@@ -478,6 +478,76 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remoteButtonDoNothing => '不执行任何操作';
 
   @override
+  String get tvGuide => '电视节目指南';
+
+  @override
+  String get tvGuideLoading => '正在加载电视节目指南…';
+
+  @override
+  String get tvGuideUnavailable => '无法加载电视节目指南。请检查网络连接。';
+
+  @override
+  String get tvGuideNoData => '此频道没有节目信息';
+
+  @override
+  String get cameras => '摄像头';
+
+  @override
+  String get addCamera => '添加摄像头';
+
+  @override
+  String get cameraName => '摄像头名称';
+
+  @override
+  String get cameraUrl => '摄像头视频流地址';
+
+  @override
+  String get cameraUrlHelp =>
+      '包含用户名和密码的 RTSP 地址。Reolink 请使用低分辨率码流，例如 rtsp://user:password@192.168.1.172:554/h264Preview_01_sub。也支持公共网络摄像头的 HLS 地址（.m3u8）。';
+
+  @override
+  String get editCamera => '编辑';
+
+  @override
+  String get removeCamera => '移除摄像头';
+
+  @override
+  String get camerasHelp =>
+      '先将摄像头分组，然后在“系统 → 遥控器按钮”中为按钮指定一个分组。每按一次会在屏幕角落、任何应用之上显示该分组的下一个摄像头，最后一个之后窗口关闭；只有一个摄像头的分组就是打开和关闭窗口。返回键也会关闭窗口。长按按钮会将窗口放大到屏幕允许的最大尺寸，再次长按则恢复原大小。';
+
+  @override
+  String get allCameras => '所有摄像头';
+
+  @override
+  String get cameraGroups => '摄像头分组';
+
+  @override
+  String get addCameraGroup => '添加分组';
+
+  @override
+  String get cameraGroupName => '分组名称';
+
+  @override
+  String get renameCameraGroup => '重命名分组';
+
+  @override
+  String get removeCameraGroup => '移除分组';
+
+  @override
+  String get cameraGroupEmpty => '暂无摄像头';
+
+  @override
+  String get camerasInGroup => '此分组中的摄像头';
+
+  @override
+  String cameraGroupTarget(String name) {
+    return '摄像头：$name';
+  }
+
+  @override
+  String get cameraGroupDeleted => '已删除的摄像头分组';
+
+  @override
   String get removeRemoteButton => '移除，恢复电视默认';
 
   @override
@@ -796,4 +866,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get brightnessSlotNight => '夜间 10 点 - 早上 6 点';
+
+  @override
+  String get cameraUnmute => '开启声音';
+
+  @override
+  String get cameraMute => '关闭声音';
 }

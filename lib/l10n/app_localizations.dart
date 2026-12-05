@@ -998,6 +998,138 @@ abstract class AppLocalizations {
   /// **'Do nothing'**
   String get remoteButtonDoNothing;
 
+  /// No description provided for @tvGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'TV guide'**
+  String get tvGuide;
+
+  /// No description provided for @tvGuideLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the TV guide…'**
+  String get tvGuideLoading;
+
+  /// No description provided for @tvGuideUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the TV guide. Check the internet connection.'**
+  String get tvGuideUnavailable;
+
+  /// No description provided for @tvGuideNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No programme information for this channel'**
+  String get tvGuideNoData;
+
+  /// No description provided for @cameras.
+  ///
+  /// In en, this message translates to:
+  /// **'Cameras'**
+  String get cameras;
+
+  /// No description provided for @addCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Add camera'**
+  String get addCamera;
+
+  /// No description provided for @cameraName.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera name'**
+  String get cameraName;
+
+  /// No description provided for @cameraUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera stream address'**
+  String get cameraUrl;
+
+  /// No description provided for @cameraUrlHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'RTSP address with user name and password. For Reolink, use the low-resolution stream, for example rtsp://user:password@192.168.1.172:554/h264Preview_01_sub. Public webcams\' HLS addresses (.m3u8) work too.'**
+  String get cameraUrlHelp;
+
+  /// No description provided for @editCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get editCamera;
+
+  /// No description provided for @removeCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove camera'**
+  String get removeCamera;
+
+  /// No description provided for @camerasHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Group the cameras, then in System → Remote buttons set a button to a group. Each press shows the group\'s next camera in the corner of the screen, over any app, and after the last one the window closes, so a group of one camera simply turns the window on and off. Back also closes it. Holding the button makes the window as large as the screen allows, and holding it again shrinks it back.'**
+  String get camerasHelp;
+
+  /// No description provided for @allCameras.
+  ///
+  /// In en, this message translates to:
+  /// **'All cameras'**
+  String get allCameras;
+
+  /// No description provided for @cameraGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera groups'**
+  String get cameraGroups;
+
+  /// No description provided for @addCameraGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Add group'**
+  String get addCameraGroup;
+
+  /// No description provided for @cameraGroupName.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name'**
+  String get cameraGroupName;
+
+  /// No description provided for @renameCameraGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename group'**
+  String get renameCameraGroup;
+
+  /// No description provided for @removeCameraGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove group'**
+  String get removeCameraGroup;
+
+  /// No description provided for @cameraGroupEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No cameras yet'**
+  String get cameraGroupEmpty;
+
+  /// No description provided for @camerasInGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Cameras in this group'**
+  String get camerasInGroup;
+
+  /// No description provided for @cameraGroupTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Cameras: {name}'**
+  String cameraGroupTarget(String name);
+
+  /// No description provided for @cameraGroupDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted camera group'**
+  String get cameraGroupDeleted;
+
   /// No description provided for @removeRemoteButton.
   ///
   /// In en, this message translates to:
@@ -1603,6 +1735,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'10 PM - 6 AM'**
   String get brightnessSlotNight;
+
+  /// No description provided for @cameraUnmute.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn sound on'**
+  String get cameraUnmute;
+
+  /// No description provided for @cameraMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn sound off'**
+  String get cameraMute;
 }
 
 class _AppLocalizationsDelegate

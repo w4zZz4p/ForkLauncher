@@ -18,6 +18,7 @@
 
 import 'dart:async';
 
+import 'package:flauncher/camera_config.dart';
 import 'package:flutter/services.dart';
 
 class FLauncherChannel {
@@ -26,14 +27,38 @@ class FLauncherChannel {
   static const _networkEventChannel = EventChannel('me.efesser.flauncher/event_network');
   static const _homeChannel = MethodChannel('me.efesser.flauncher/home');
 
-  /// Called when Home is pressed while the launcher is already on screen.
-  void setHomePressedHandler(VoidCallback? onHomePressed) => _homeChannel.setMethodCallHandler(
-    onHomePressed == null
-        ? null
-        : (call) async {
-            if (call.method == "homePressed") onHomePressed();
-          },
-  );
+  /// [onHomePressed] runs when Home is pressed while the launcher is already on screen, and
+  /// [onOpenTvGuide] when a remote button set to the TV guide is pressed.
+  void setHomePressedHandler(VoidCallback? onHomePressed, {VoidCallback? onOpenTvGuide}) =>
+      _homeChannel.setMethodCallHandler(
+        onHomePressed == null && onOpenTvGuide == null
+            ? null
+            : (call) async {
+                if (call.method == "homePressed") onHomePressed?.call();
+                if (call.method == "openTvGuide") onOpenTvGuide?.call();
+              },
+      );
+
+  /// The TV's own channels: maps with id, name, number, inputId and browsable. Empty without READ_TV_LISTINGS.
+  Future<List<Map<String, dynamic>>> getTvChannels() async {
+    final list = await _methodChannel.invokeListMethod<Map<dynamic, dynamic>>('getTvChannels');
+    return list?.map((e) => e.cast<String, dynamic>()).toList() ?? [];
+  }
+
+  /// The broadcast's programmes (usually now and next) per channel id: maps with title, start and end in ms UTC.
+  Future<Map<int, List<Map<String, dynamic>>>> getTvPrograms(List<int> channelIds) async {
+    final map = await _methodChannel.invokeMapMethod<String, dynamic>('getTvPrograms', channelIds);
+    return {
+      for (final entry in (map ?? {}).entries)
+        int.parse(entry.key): [for (final p in entry.value as List<dynamic>) (p as Map<dynamic, dynamic>).cast<String, dynamic>()],
+    };
+  }
+
+  /// Opens the TV app on a channel from [getTvChannels].
+  Future<bool> tuneToChannel(int id) async => await _methodChannel.invokeMethod<bool>('tuneToChannel', id) ?? false;
+
+  /// Whether the launcher was started by a remote button set to the TV guide. Answers true only once.
+  Future<bool> takePendingTvGuide() async => await _methodChannel.invokeMethod<bool>('takePendingTvGuide') ?? false;
 
   static const _watchNextMaxItems = 50;
 
@@ -172,6 +197,30 @@ class FLauncherChannel {
       });
 
   // Remote button overrides (ButtonOverrideService)
+  /// Stored in place of a package name for a button that opens the TV guide. Matches TV_GUIDE_TARGET in Java.
+  static const String tvGuideTarget = 'forklauncher:tv_guide';
+
+  /// Stored in place of a package name for a button that shows the next of all cameras. Matches CAMERA_TARGET
+  /// in Java.
+  static const String cameraTarget = 'forklauncher:camera';
+
+  /// Button target that cycles through one camera group's cameras.
+  static String cameraGroupTarget(String groupId) => '$cameraTarget:$groupId';
+
+  /// The group id in a [cameraGroupTarget], or null for any other target (including all cameras).
+  static String? cameraGroupOf(String target) =>
+      target.startsWith('$cameraTarget:') ? target.substring(cameraTarget.length + 1) : null;
+
+  /// Reconnects the on-screen keyboard to the focused text field. See [installTvKeyboardFix].
+  Future<void> restartTextInput() async => await _methodChannel.invokeMethod('restartTextInput');
+
+  /// The cameras and camera groups for the camera window.
+  Future<CameraConfig> getCameraConfig() async =>
+      CameraConfig.fromJson(await _methodChannel.invokeMethod<String>('getCameraConfig') ?? '{}');
+
+  Future<void> setCameraConfig(CameraConfig config) async =>
+      await _methodChannel.invokeMethod('setCameraConfig', config.toJson());
+
   Future<bool> isButtonOverrideServiceEnabled() async =>
       await _methodChannel.invokeMethod<bool>('isButtonOverrideServiceEnabled') ?? false;
 
@@ -182,7 +231,8 @@ class FLauncherChannel {
     return list?.map((e) => e.cast<String, dynamic>()).toList() ?? [];
   }
 
-  /// An empty [packageName] makes the button do nothing.
+  /// An empty [packageName] makes the button do nothing; [tvGuideTarget] makes it open the TV guide and
+  /// [cameraTarget] or a [cameraGroupTarget] show the cameras.
   Future<void> setButtonOverride(int keyCode, String packageName) async =>
       await _methodChannel.invokeMethod('setButtonOverride', {'keyCode': keyCode, 'packageName': packageName});
 

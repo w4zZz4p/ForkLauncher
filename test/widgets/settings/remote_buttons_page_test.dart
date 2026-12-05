@@ -1,3 +1,4 @@
+import 'package:flauncher/camera_config.dart';
 import 'package:flauncher/l10n/app_localizations.dart';
 import 'package:flauncher/providers/apps_service.dart';
 import 'package:flauncher/widgets/settings/remote_buttons_page.dart';
@@ -17,6 +18,7 @@ void main() {
     channel = MockFLauncherChannel();
     appsService = MockAppsService();
     when(appsService.applications).thenReturn([fakeApp(packageName: 'com.netflix.ninja', name: 'Netflix')]);
+    when(channel.getCameraConfig()).thenAnswer((_) async => const CameraConfig());
   });
 
   Future<void> pump(WidgetTester tester) async {
@@ -59,5 +61,24 @@ void main() {
     expect(find.text('Do nothing'), findsOneWidget);
     expect(find.text('Button 4062'), findsOneWidget);
     expect(find.text('Netflix'), findsOneWidget);
+  });
+
+  testWidgets('names camera targets by group', (tester) async {
+    when(channel.isButtonOverrideServiceEnabled()).thenAnswer((_) async => true);
+    when(channel.getCameraConfig()).thenAnswer((_) async => const CameraConfig(
+          cameras: [Camera(id: 'a', name: 'Kiemas', url: 'rtsp://a')],
+          groups: [CameraGroup(id: 'g', name: 'Lauke', cameraIds: ['a'])],
+        ));
+    when(channel.getButtonOverrides()).thenAnswer((_) async => [
+          {'keyCode': 183, 'keyName': 'KEYCODE_PROG_RED', 'packageName': 'forklauncher:camera'},
+          {'keyCode': 184, 'keyName': 'KEYCODE_PROG_GREEN', 'packageName': 'forklauncher:camera:g'},
+          {'keyCode': 185, 'keyName': 'KEYCODE_PROG_YELLOW', 'packageName': 'forklauncher:camera:gone'},
+        ]);
+
+    await pump(tester);
+
+    expect(find.text('All cameras'), findsOneWidget);
+    expect(find.text('Cameras: Lauke'), findsOneWidget);
+    expect(find.text('Deleted camera group'), findsOneWidget);
   });
 }

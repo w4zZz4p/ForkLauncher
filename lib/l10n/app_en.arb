@@ -219,6 +219,29 @@
     "pressRemoteButton": "Press the remote button you want to change.\nBack cancels.",
     "remoteButtonOpens": "The button opens",
     "remoteButtonDoNothing": "Do nothing",
+    "tvGuide": "TV guide",
+    "tvGuideLoading": "Loading the TV guide…",
+    "tvGuideUnavailable": "Couldn't load the TV guide. Check the internet connection.",
+    "tvGuideNoData": "No programme information for this channel",
+    "cameras": "Cameras",
+    "addCamera": "Add camera",
+    "cameraName": "Camera name",
+    "cameraUrl": "Camera stream address",
+    "cameraUrlHelp": "RTSP address with user name and password. For Reolink, use the low-resolution stream, for example rtsp://user:password@192.168.1.172:554/h264Preview_01_sub. Public webcams' HLS addresses (.m3u8) work too.",
+    "editCamera": "Edit",
+    "removeCamera": "Remove camera",
+    "camerasHelp": "Group the cameras, then in System → Remote buttons set a button to a group. Each press shows the group's next camera in the corner of the screen, over any app, and after the last one the window closes, so a group of one camera simply turns the window on and off. Back also closes it. Holding the button makes the window as large as the screen allows, and holding it again shrinks it back.",
+    "allCameras": "All cameras",
+    "cameraGroups": "Camera groups",
+    "addCameraGroup": "Add group",
+    "cameraGroupName": "Group name",
+    "renameCameraGroup": "Rename group",
+    "removeCameraGroup": "Remove group",
+    "cameraGroupEmpty": "No cameras yet",
+    "camerasInGroup": "Cameras in this group",
+    "cameraGroupTarget": "Cameras: {name}",
+    "cameraGroupDeleted": "Deleted camera group",
+    "@cameraGroupTarget": {"placeholders": {"name": {"type": "String"}}},
     "removeRemoteButton": "Remove, back to the TV's default",
     "remoteButtonNumber": "Button {keyCode}",
     "remoteButtonsHelp": "Some buttons are handled by the TV before any app sees them, so changing them has no effect.",
@@ -375,5 +398,7 @@
           "type": "String"
         }
       }
-    }
+    },
+  "cameraUnmute": "Turn sound on",
+  "cameraMute": "Turn sound off"
 }

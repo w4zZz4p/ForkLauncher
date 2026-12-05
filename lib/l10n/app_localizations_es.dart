@@ -490,6 +490,78 @@ class AppLocalizationsEs extends AppLocalizations {
   String get remoteButtonDoNothing => 'No hacer nada';
 
   @override
+  String get tvGuide => 'Guía de TV';
+
+  @override
+  String get tvGuideLoading => 'Cargando la guía de TV…';
+
+  @override
+  String get tvGuideUnavailable =>
+      'No se pudo cargar la guía de TV. Comprueba la conexión a internet.';
+
+  @override
+  String get tvGuideNoData =>
+      'No hay información de programación para este canal';
+
+  @override
+  String get cameras => 'Cámaras';
+
+  @override
+  String get addCamera => 'Añadir cámara';
+
+  @override
+  String get cameraName => 'Nombre de la cámara';
+
+  @override
+  String get cameraUrl => 'Dirección de la transmisión';
+
+  @override
+  String get cameraUrlHelp =>
+      'Dirección RTSP con usuario y contraseña. En Reolink, usa la transmisión de baja resolución, por ejemplo rtsp://usuario:contraseña@192.168.1.172:554/h264Preview_01_sub. También sirven las direcciones HLS (.m3u8) de cámaras web públicas.';
+
+  @override
+  String get editCamera => 'Editar';
+
+  @override
+  String get removeCamera => 'Quitar cámara';
+
+  @override
+  String get camerasHelp =>
+      'Agrupa las cámaras y luego, en Sistema → Botones del mando, asigna un grupo a un botón. Cada pulsación muestra la siguiente cámara del grupo en una esquina de la pantalla, sobre cualquier aplicación, y tras la última la ventana se cierra; un grupo de una sola cámara simplemente abre y cierra la ventana. Atrás también la cierra. Mantener pulsado el botón amplía la ventana todo lo que permite la pantalla, y mantenerlo de nuevo la vuelve a reducir.';
+
+  @override
+  String get allCameras => 'Todas las cámaras';
+
+  @override
+  String get cameraGroups => 'Grupos de cámaras';
+
+  @override
+  String get addCameraGroup => 'Añadir grupo';
+
+  @override
+  String get cameraGroupName => 'Nombre del grupo';
+
+  @override
+  String get renameCameraGroup => 'Renombrar grupo';
+
+  @override
+  String get removeCameraGroup => 'Quitar grupo';
+
+  @override
+  String get cameraGroupEmpty => 'Aún no hay cámaras';
+
+  @override
+  String get camerasInGroup => 'Cámaras de este grupo';
+
+  @override
+  String cameraGroupTarget(String name) {
+    return 'Cámaras: $name';
+  }
+
+  @override
+  String get cameraGroupDeleted => 'Grupo de cámaras eliminado';
+
+  @override
   String get removeRemoteButton =>
       'Quitar, volver a lo predeterminado del televisor';
 
@@ -825,4 +897,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get brightnessSlotNight => '10 PM - 6 AM';
+
+  @override
+  String get cameraUnmute => 'Activar el sonido';
+
+  @override
+  String get cameraMute => 'Desactivar el sonido';
 }

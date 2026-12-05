@@ -484,6 +484,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remoteButtonDoNothing => 'Do nothing';
 
   @override
+  String get tvGuide => 'TV guide';
+
+  @override
+  String get tvGuideLoading => 'Loading the TV guide…';
+
+  @override
+  String get tvGuideUnavailable =>
+      'Couldn\'t load the TV guide. Check the internet connection.';
+
+  @override
+  String get tvGuideNoData => 'No programme information for this channel';
+
+  @override
+  String get cameras => 'Cameras';
+
+  @override
+  String get addCamera => 'Add camera';
+
+  @override
+  String get cameraName => 'Camera name';
+
+  @override
+  String get cameraUrl => 'Camera stream address';
+
+  @override
+  String get cameraUrlHelp =>
+      'RTSP address with user name and password. For Reolink, use the low-resolution stream, for example rtsp://user:password@192.168.1.172:554/h264Preview_01_sub. Public webcams\' HLS addresses (.m3u8) work too.';
+
+  @override
+  String get editCamera => 'Edit';
+
+  @override
+  String get removeCamera => 'Remove camera';
+
+  @override
+  String get camerasHelp =>
+      'Group the cameras, then in System → Remote buttons set a button to a group. Each press shows the group\'s next camera in the corner of the screen, over any app, and after the last one the window closes, so a group of one camera simply turns the window on and off. Back also closes it. Holding the button makes the window as large as the screen allows, and holding it again shrinks it back.';
+
+  @override
+  String get allCameras => 'All cameras';
+
+  @override
+  String get cameraGroups => 'Camera groups';
+
+  @override
+  String get addCameraGroup => 'Add group';
+
+  @override
+  String get cameraGroupName => 'Group name';
+
+  @override
+  String get renameCameraGroup => 'Rename group';
+
+  @override
+  String get removeCameraGroup => 'Remove group';
+
+  @override
+  String get cameraGroupEmpty => 'No cameras yet';
+
+  @override
+  String get camerasInGroup => 'Cameras in this group';
+
+  @override
+  String cameraGroupTarget(String name) {
+    return 'Cameras: $name';
+  }
+
+  @override
+  String get cameraGroupDeleted => 'Deleted camera group';
+
+  @override
   String get removeRemoteButton => 'Remove, back to the TV\'s default';
 
   @override
@@ -815,4 +886,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get brightnessSlotNight => '10 PM - 6 AM';
+
+  @override
+  String get cameraUnmute => 'Turn sound on';
+
+  @override
+  String get cameraMute => 'Turn sound off';
 }

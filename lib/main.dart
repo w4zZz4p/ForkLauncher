@@ -25,6 +25,7 @@ import 'package:flauncher/providers/launcher_state.dart';
 import 'package:flauncher/providers/network_service.dart';
 import 'package:flauncher/providers/settings_service.dart';
 import 'package:flauncher/providers/brightness_service.dart';
+import 'package:flauncher/providers/tv_guide_service.dart';
 import 'package:flauncher/providers/wallpaper_service.dart';
 import 'package:flauncher/providers/watch_next_service.dart';
 import 'package:flutter/material.dart';
@@ -33,6 +34,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'flauncher_app.dart';
+import 'tv_keyboard_fix.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -40,6 +42,7 @@ Future<void> main() async {
 
   final sharedPreferences = await SharedPreferences.getInstance();
   final fLauncherChannel = FLauncherChannel();
+  installTvKeyboardFix(fLauncherChannel);
   final fLauncherDatabase = FLauncherDatabase(connect());
 
   runApp(MultiProvider(
@@ -49,6 +52,12 @@ Future<void> main() async {
             lazy: false),
         ChangeNotifierProvider(create: (_) => AppsService(fLauncherChannel, fLauncherDatabase)),
         ChangeNotifierProvider(create: (_) => LauncherState()),
+        ChangeNotifierProvider(
+          create: (_) => TvGuideService(
+            loadTvChannels: fLauncherChannel.getTvChannels,
+            loadTvPrograms: fLauncherChannel.getTvPrograms,
+          ),
+        ),
         ChangeNotifierProvider(create: (_) => NetworkService(fLauncherChannel)),
         ChangeNotifierProvider(
             create: (context) {
